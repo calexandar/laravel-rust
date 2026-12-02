@@ -69,10 +69,7 @@ pub async fn index() -> laravel::Result<Page> {
             .get()
             .await?;
         let total_votes = options.iter().map(|option| option.votes_count).sum();
-        let questions = Question::query()
-            .filter(Question::poll_id.eq(poll.id))
-            .count()
-            .await?;
+        let questions = Question::query().filter(Question::poll_id.eq(poll.id)).count().await?;
 
         summaries.push(PollSummary {
             title: poll.title,
@@ -90,7 +87,13 @@ pub async fn store(Valid(input): Valid<StorePoll>) -> laravel::Result<Redirect> 
     let slug = unique_slug(&title).await?;
     let poll = create!(Poll { title, slug }).await?;
 
-    for label in [Some(input.option_1), Some(input.option_2), input.option_3, input.option_4, input.option_5] {
+    for label in [
+        Some(input.option_1),
+        Some(input.option_2),
+        input.option_3,
+        input.option_4,
+        input.option_5,
+    ] {
         let Some(label) = label else { continue };
         let label = label.trim().to_string();
 

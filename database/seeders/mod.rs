@@ -19,15 +19,8 @@ pub async fn database() -> laravel::Result<()> {
         .await?;
     }
 
-    for body in [
-        "Can we get real-time notifications?",
-        "Please add keyboard shortcuts.",
-    ] {
-        create!(Question {
-            poll_id: poll.id,
-            body,
-        })
-        .await?;
+    for body in ["Can we get real-time notifications?", "Please add keyboard shortcuts."] {
+        create!(Question { poll_id: poll.id, body }).await?;
     }
 
     Ok(())
