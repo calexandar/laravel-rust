@@ -51,6 +51,12 @@ export default function Home({ polls }: Props) {
                         Ask a question, add a few options, and share the link. Votes and questions update for everyone
                         the moment they happen.
                     </p>
+                    <Link
+                        href="/dashboard"
+                        className="mt-2 flex w-fit items-center gap-1.5 rounded-lg border border-indigo-400/20 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-200 transition hover:border-indigo-400/40 hover:bg-indigo-500/15 hover:text-white"
+                    >
+                        Open workflow dashboard →
+                    </Link>
                 </header>
 
                 <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
@@ -88,7 +94,9 @@ export default function Home({ polls }: Props) {
                                             maxLength={120}
                                             className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30"
                                         />
-                                        {form.errors[name] && <p className="mt-2 text-sm text-rose-400">{form.errors[name]}</p>}
+                                        {form.errors[name] && (
+                                            <p className="mt-2 text-sm text-rose-400">{form.errors[name]}</p>
+                                        )}
                                     </div>
                                 ))}
 
@@ -102,13 +110,17 @@ export default function Home({ polls }: Props) {
                                             maxLength={120}
                                             className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30"
                                         />
-                                        {form.errors[name] && <p className="mt-2 text-sm text-rose-400">{form.errors[name]}</p>}
+                                        {form.errors[name] && (
+                                            <p className="mt-2 text-sm text-rose-400">{form.errors[name]}</p>
+                                        )}
                                     </div>
                                 ))}
 
                                 <button
                                     type="button"
-                                    onClick={() => setExtraOptions((count) => Math.min(count + 1, optionalOptions.length))}
+                                    onClick={() =>
+                                        setExtraOptions((count) => Math.min(count + 1, optionalOptions.length))
+                                    }
                                     disabled={extraOptions >= optionalOptions.length}
                                     className="text-sm font-medium text-indigo-300 transition hover:text-indigo-200 disabled:cursor-not-allowed disabled:opacity-40"
                                 >

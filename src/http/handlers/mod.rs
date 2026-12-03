@@ -1,5 +1,15 @@
+pub mod dashboard;
+pub mod execution_cancellations;
+pub mod executions;
+pub mod failed_jobs;
+pub mod logs;
 pub mod polls;
 pub mod questions;
+pub mod schedules;
+pub mod search;
+pub mod settings;
 pub mod upvotes;
 pub mod votes;
 pub mod welcome;
+pub mod workers;
+pub mod workflows;

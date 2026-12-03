@@ -163,12 +163,18 @@ export default function PollShow({ poll }: Props) {
                                                     }`}
                                                 >
                                                     {selected && (
-                                                        <svg viewBox="0 0 20 20" fill="currentColor" className="size-3.5">
+                                                        <svg
+                                                            viewBox="0 0 20 20"
+                                                            fill="currentColor"
+                                                            className="size-3.5"
+                                                        >
                                                             <path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" />
                                                         </svg>
                                                     )}
                                                 </span>
-                                                <span className="truncate text-sm font-medium text-white">{option.label}</span>
+                                                <span className="truncate text-sm font-medium text-white">
+                                                    {option.label}
+                                                </span>
                                             </div>
 
                                             <div className="flex shrink-0 items-center gap-3 text-sm">
@@ -219,7 +225,9 @@ export default function PollShow({ poll }: Props) {
                         </div>
                         <div className="mt-2 flex items-center justify-between text-xs">
                             <span className="text-slate-500">{questionForm.data.body.length}/200</span>
-                            {questionForm.errors.body && <span className="text-rose-400">{questionForm.errors.body}</span>}
+                            {questionForm.errors.body && (
+                                <span className="text-rose-400">{questionForm.errors.body}</span>
+                            )}
                         </div>
                     </form>
 
@@ -252,7 +260,9 @@ export default function PollShow({ poll }: Props) {
                                         <span className="mt-0.5 text-xs font-semibold">{question.upvotes}</span>
                                     </button>
 
-                                    <p className="min-w-0 flex-1 pt-1 text-sm leading-6 text-slate-200">{question.body}</p>
+                                    <p className="min-w-0 flex-1 pt-1 text-sm leading-6 text-slate-200">
+                                        {question.body}
+                                    </p>
                                 </li>
                             ))}
                         </ul>
