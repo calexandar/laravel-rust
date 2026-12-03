@@ -1,4 +1,5 @@
 pub mod dashboard;
+pub mod demo;
 pub mod execution_cancellations;
 pub mod executions;
 pub mod failed_jobs;

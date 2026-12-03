@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
 import AppLayout from '../layouts/AppLayout';
@@ -16,6 +16,7 @@ import {
     ClockIcon,
     ExecutionsIcon,
     FailedIcon,
+    PlayIcon,
     SchedulesIcon,
     SparkIcon,
     WorkersIcon,
@@ -71,6 +72,8 @@ export default function Dashboard({
     upcoming_total,
     health,
 }: DashboardProps) {
+    const demo = useForm({});
+
     return (
         <AppLayout>
             <PageHeader
@@ -79,6 +82,15 @@ export default function Dashboard({
                 description="A live view of execution health, throughput, and the work waiting on your queues."
                 actions={
                     <>
+                        <button
+                            type="button"
+                            onClick={() => demo.post('/demo/start')}
+                            disabled={demo.processing}
+                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-brand/30 bg-brand/10 px-3 text-[11.5px] font-medium text-[#B7A6FF] transition-colors hover:border-brand/50 hover:bg-brand/15 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            <PlayIcon className="size-3.5" />
+                            Start demo
+                        </button>
                         <RangeSelector value={filters.range} basePath="/dashboard" />
                         <RefreshButton />
                     </>

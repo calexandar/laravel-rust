@@ -1,8 +1,8 @@
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    dashboard, execution_cancellations, executions, failed_jobs, logs, polls, questions, schedules, search, settings,
-    upvotes, votes, workers, workflows,
+    dashboard, demo, execution_cancellations, executions, failed_jobs, logs, polls, questions, schedules, search,
+    settings, upvotes, votes, workers, workflows,
 };
 
 pub fn routes(route: &mut Router) {
@@ -14,6 +14,7 @@ pub fn routes(route: &mut Router) {
     route.post("/p/{poll:slug}/questions/{question}/upvotes", upvotes::store);
 
     route.get("/dashboard", dashboard::index);
+    route.post("/demo/start", demo::store);
     route.get("/workflows", workflows::index);
     route.get("/workflows/{workflow}", workflows::show);
     route.get("/executions", executions::index);
